@@ -29,8 +29,11 @@ else
 	$dbh = connectToDatabase();
 	
 	//TODO trim all 5 inputs, to make sure they have no extra spaces.
-	$UserName = trim($_POST['UserName'])
-	$FirstName = trim($_POST['FirstName'])
+	$UserName = trim($_POST['UserName']);
+	$FirstName = trim($_POST['FirstName']);
+	$LastName = trim($_POST['LastName']);
+	$Address = trim($_POST['Address']);
+	$City = trim($_POST['City']);
 
 	// lets check to see if the user name is taken, COLLATE NOCASE tells SQLite to do a case insensitive match.
 	$statement = $dbh->prepare('SELECT * FROM Customers WHERE UserName = ? COLLATE NOCASE; ');
@@ -49,13 +52,16 @@ else
 		// TODO insert the new customer and their details into the Customers table.
 		// NOTE: you must NOT provide the customerID, the database will generate one for you.
 		$statement2 = $dbh->prepare('
-			
-			--TODO PUT YOUR SQL INSERT STATEMENT HERE--
-			
+			INSERT INTO Customers (UserName, FirstName, LastName, Address, City) 
+			VALUES (?, ?, ?, ?, ?);
 		');
 		
 		// TODO: bind the 5 variables to the question marks. the first one is done for you.
 		$statement2->bindValue(1, $UserName );
+		$statement2->bindValue(2, $FirstName);
+		$statement2->bindValue(3, $LastName);
+		$statement2->bindValue(4, $Address);
+		$statement2->bindValue(5, $City);
 		
 		
 		$statement2->execute();
