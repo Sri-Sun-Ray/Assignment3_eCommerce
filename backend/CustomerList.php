@@ -2,48 +2,66 @@
 	include('functions.php');
 	$cookieMessage = getCookieMessage();
 ?>
+<!doctype html>
 <html lang="en">
 <head>
-  <title>Khalid's Electronics</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="css/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@700&display=swap" rel="stylesheet">
+	<meta charset="UTF-8" /> 
+	<title>Khalid's Electronics - Customer List</title>
+	<link rel="stylesheet" type="text/css" href="shopstyle.css" />
 </head>
 <body>
+	<header>
+		<h1>Khalid's Electronics</h1>
+		<nav style="margin-top: 1rem;">
+			<a href="Homepage.php" style="font-weight: 600; color: var(--primary-color);">Home</a> | 
+			<a href="CustomerList.php" style="font-weight: 600; color: var(--primary-color);">Customers</a>
+		</nav>
+	</header>
 
-<div class="container" style="margin-top:50px;box-shadow:0px 3px 20px 3px rgb(0, 0, 0, 0.25);">
- <h1 style="width:100%;text-align:center"><br>Customer list</h1><br>          
-  <table class="table table-bordered" style="width:90%;margin-left:5%">
-    <thead>
-      <tr>
-        <th style="background-color:green;color:white">CustomerID</th>
-        <th style="background-color:green;color:white" >UserName</th>
-        <th style="background-color:green;color:white">Name</th>
-        <th style="background-color:green;color:white">Address</th>
-        <th style="background-color:green;color:white">City</th>
-      </tr>
-    </thead>
-    <tbody>
-
-<?php
-	$dbh = connectToDatabase();
-    // TODO prepare and execute your database query here:
-    
-    while($row = $statement->fetch(PDO::FETCH_ASSOC))
-		    
-		{ ?>
-      <tr>
-        <td><?php echo $row['CustomerID']?></td>
-        <td><?php echo $row['UserName']?></td>
-        <td><?php echo $row['FirstName']."&nbsp;&nbsp;".$row['LastName']?></td>
-        <td><?php echo $row['Address']?></td>
-        <td><?php echo $row['City']?></td>
-      </tr>
-     <?php } ?>
-    </tbody>
-  </table>
-</div>
-
+	<div class="container">
+		<?php
+			if($cookieMessage != "") {
+				echo "<div class='cookie-message'>$cookieMessage</div>";
+			}
+		?>
+		<h2>Customer List</h2>
+		
+		<table style="width: 100%; border-collapse: collapse; margin-top: 2rem; box-shadow: var(--card-shadow); border-radius: 8px; overflow: hidden;">
+			<thead>
+				<tr style="background-color: var(--primary-color); color: var(--white); text-align: left;">
+					<th style="padding: 1rem;">CustomerID</th>
+					<th style="padding: 1rem;">UserName</th>
+					<th style="padding: 1rem;">Name</th>
+					<th style="padding: 1rem;">Address</th>
+					<th style="padding: 1rem;">City</th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php
+				$dbh = connectToDatabase();
+				$statement = $dbh->prepare("SELECT * FROM Customers");
+				$statement->execute();
+				
+				while($row = $statement->fetch(PDO::FETCH_ASSOC))
+				{
+					$CustomerID = makeOutputSafe($row['CustomerID']); 
+					$UserName = makeOutputSafe($row['UserName']); 
+					$FirstName = makeOutputSafe($row['FirstName']); 
+					$LastName = makeOutputSafe($row['LastName']); 
+					$Address = makeOutputSafe($row['Address']); 
+					$City = makeOutputSafe($row['City']);
+					
+					echo "<tr style='background-color: var(--white); border-bottom: 1px solid #eee;'>";
+					echo "<td style='padding: 1rem;'>$CustomerID</td>";
+					echo "<td style='padding: 1rem;'>$UserName</td>";
+					echo "<td style='padding: 1rem;'>$FirstName $LastName</td>";
+					echo "<td style='padding: 1rem;'>$Address</td>";
+					echo "<td style='padding: 1rem;'>$City</td>";
+					echo "</tr>";
+				}
+				?>
+			</tbody>
+		</table>
+	</div>
 </body>
 </html>

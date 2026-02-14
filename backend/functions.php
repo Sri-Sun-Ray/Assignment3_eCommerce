@@ -13,6 +13,9 @@ function connectToDatabase()
 	// if you had a MYSQL server you could use this instead:
 	// $dbh = new PDO("mysql:host=localhost;dbname=myDatabase", "username", "password");
 	
+	// turn on foreign key constraints
+	$dbh->exec('PRAGMA foreign_keys = ON');
+	
 	// enable errors
 	$dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 	

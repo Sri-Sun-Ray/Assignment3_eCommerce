@@ -1,6 +1,7 @@
-<?php // <--- do NOT put anything before this PHP tag
+<?php
 	include('functions.php');
 	$cookieMessage = getCookieMessage();
+	$dbh = connectToDatabase();
 ?>
 <!doctype html>
 <html lang="en">
@@ -12,8 +13,10 @@
 </head>
 <body>
 	<header>
-		<h1>Welcome to Khalid's Electronics</h1>
+		<h1>Khalid's Electronics</h1>
 		<nav style="margin-top: 1rem;">
+			<a href="Homepage.php" style="font-weight: 600; color: var(--primary-color);">Home</a> | 
+			<a href="CustomerList.php" style="font-weight: 600; color: var(--primary-color);">Customers</a> |
 			<a href="ViewCart.php" style="font-weight: 600; color: var(--primary-color);">View Cart 🛒</a>
 		</nav>
 	</header>
@@ -29,7 +32,7 @@
 		<!-- Search Box -->
 		<div class="search-container">
 			<form action="Homepage.php" method="GET" style="display: flex; gap: 0.5rem;">
-				<input type="text" name="search" class="search-input" placeholder="Search for products..." required>
+				<input type="text" name="search" class="search-input" placeholder="Search for products..." required value="<?php if(isset($_GET['search'])) echo makeOutputSafe($_GET['search']); ?>">
 				<button type="submit" class="search-btn">Search</button>
 			</form>
 		</div>
@@ -61,29 +64,41 @@
 			</div>
 		</div>
 
-		<!-- Additional Content: Featured Categories -->
+		<!-- Dynamic Content: Products -->
 		<div style="text-align: center; margin: 3rem 0 1rem;">
-			<h2>Featured Categories</h2>
-			<p>Explore our wide range of products</p>
+			<h2>Our Products</h2>
+			<p>Explore our wide range of electronics</p>
 		</div>
 
 		<div class="products-grid">
-			<div class="product-card">
-				<h3>💻 Laptops</h3>
-				<p>High-performance machines for work and gaming.</p>
-			</div>
-			<div class="product-card">
-				<h3>📱 Smartphones</h3>
-				<p>Stay connected with the latest flagship devices.</p>
-			</div>
-			<div class="product-card">
-				<h3>🎧 Audio</h3>
-				<p>Immersive sound with premium headphones and speakers.</p>
-			</div>
-			<div class="product-card">
-				<h3>🎮 Gaming</h3>
-				<p>Consoles, accessories, and games for every player.</p>
-			</div>
+			<?php
+			$dbh = connectToDatabase();
+			$sql = "SELECT * FROM Products";
+			$params = [];
+
+			if(isset($_GET['search']) && !empty($_GET['search'])) {
+				$sql .= " WHERE Description LIKE ?";
+				$params[] = "%" . $_GET['search'] . "%";
+			}
+
+			$statement = $dbh->prepare($sql);
+			$statement->execute($params);
+
+			while($row = $statement->fetch(PDO::FETCH_ASSOC))
+			{
+				$ProductID = makeOutputSafe($row['ProductID']);
+				$Description = makeOutputSafe($row['Description']);
+				$Price = makeOutputSafe($row['Price']);
+				// Assuming there is a Picture column or we use a default
+				// $Picture = makeOutputSafe($row['Picture']); 
+				
+				echo "<a href='ViewProduct.php?ProductID=$ProductID' class='product-card' style='text-decoration: none; color: inherit; display: block;'>";
+				echo "<h3>$Description</h3>";
+				echo "<p class='price' style='color: var(--secondary-color); font-weight: bold; font-size: 1.2rem; margin-top: 0.5rem;'>$$Price</p>";
+				echo "<button style='margin-top: 1rem; padding: 0.5rem 1rem; background-color: var(--primary-color); color: white; border: none; border-radius: 4px; cursor: pointer;'>View Details</button>";
+				echo "</a>";
+			}
+			?>
 		</div>
 	</div>
 

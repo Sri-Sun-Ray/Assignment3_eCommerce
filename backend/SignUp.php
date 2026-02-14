@@ -12,9 +12,12 @@
 </head>
 <body>
 	<header>
-		<h1>Sign Up!</h1>
+		<h1>Khalid's Electronics</h1>
 		<nav style="margin-top: 1rem;">
-			<a href="Homepage.php" style="font-weight: 600; color: var(--primary-color);">Home 🏠</a>
+			<a href="Homepage.php" style="font-weight: 600; color: var(--primary-color);">Home</a> | 
+			<a href="CustomerList.php" style="font-weight: 600; color: var(--primary-color);">Customers</a> |
+			<a href="OrderList.php" style="font-weight: 600; color: var(--primary-color);">Orders</a> |
+			<a href="ViewCart.php" style="font-weight: 600; color: var(--primary-color);">View Cart 🛒</a>
 		</nav>
 	</header>
 	

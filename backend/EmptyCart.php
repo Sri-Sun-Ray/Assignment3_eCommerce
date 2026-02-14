@@ -1,4 +1,3 @@
-
 <?php // <--- do NOT put anything before this PHP tag
 
 include('functions.php');
@@ -6,7 +5,7 @@ include('functions.php');
 // did they click the empty cart button?
 if(isset($_POST['EmptyCart']))
 {
-	setcookie("ShoppingCart", " ", time() - 36000, "/"); // if this does not work, use: deleteCookie('ShoppingCart');
+	deleteCookie('ShoppingCart');
 	setCookieMessage("Your Cart Has been emptied");
 	redirect("ViewCart.php");
 }

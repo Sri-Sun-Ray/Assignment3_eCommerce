@@ -57,6 +57,10 @@ if(isset($_POST['UserName']))
 			// convert the comma separated list into an array so we can loop over it.
 			$cartItems = explode(",", $_COOKIE['ShoppingCart']);
 			
+			// Remove duplicates to prevent Primary Key violations in OrderProducts table
+			// consistent with ViewCart.php logic
+			$cartItems = array_unique($cartItems);
+			
 			// loop over each item in the shopping cart array.
 			foreach($cartItems as $item)
 			{

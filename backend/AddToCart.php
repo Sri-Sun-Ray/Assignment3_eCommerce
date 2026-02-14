@@ -19,20 +19,22 @@ else
 	// if the cookie is defined AND not an empty string
 	if(isset($_COOKIE['ShoppingCart']) && $_COOKIE['ShoppingCart'] != "")
 	{
-		// TODO: Get the list of items in the shopping cart.
+		// Get the list of items in the shopping cart.
+		$currentCart = $_COOKIE['ShoppingCart'];
+		
 		// and then add the $productToBuy to the end of the comma separated list.
+		$newCart = $currentCart . "," . $productToBuy;
 		
-		
-		// TODO: set the "ShoppingCart" cookie (notice the capital letters).
-		// setcookie(...);
+		// set the "ShoppingCart" cookie (notice the capital letters).
+		setcookie("ShoppingCart", $newCart);
 	}
 	else 
 	{
-		// add this producuID to the shopping cart.
+		// add this productID to the shopping cart.
 		// because this is the first item in the cart no commas are required.
 		
-		// TODO: set the "ShoppingCart" cookie (notice the capital letters).
-		// setcookie(...);
+		// set the "ShoppingCart" cookie (notice the capital letters).
+		setcookie("ShoppingCart", $productToBuy);
 	}
 	
 	// redirect the user back to ViewProduct.php 
